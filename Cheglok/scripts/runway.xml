@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<runscript name="runway">
+  <use aircraft="Cheglok" initialize="runway" />
+  <run start="0" end="8" dt="0.00416666666667">
+    <event name="Command at 0">
+      <condition>simulation/sim-time-sec ge 0</condition>
+      <set name="fcs/throttle-cmd-norm" value="1" />
+      <set name="fcs/throttle-cmd-norm[1]" value="1" />
+      <set name="gear/gear-cmd-norm" value="1" />
+    </event>
+    <event name="Command at 2.24">
+      <condition>simulation/sim-time-sec ge 2.24</condition>
+      <set name="fcs/elevator-cmd-norm" value="-0.9" />
+    </event>
+    <event name="Command at 3.75">
+      <condition>simulation/sim-time-sec ge 3.75</condition>
+      <set name="fcs/elevator-cmd-norm" value="-0.23" />
+    </event>
+    <event name="Command at 5">
+      <condition>simulation/sim-time-sec ge 5</condition>
+      <set name="gear/gear-cmd-norm" value="0" />
+    </event>
+  </run>
+  <output name="runway.csv" type="CSV" rate="60">
+    <property>velocities/vtrue-fps</property>
+    <property>position/h-agl-ft</property>
+    <property>attitude/theta-deg</property>
+    <property>aero/alpha-deg</property>
+    <property>accelerations/Nz</property>
+    <property>velocities/p-rad_sec</property>
+    <property>aero/beta-deg</property>
+    <property>gear/gear-pos-norm</property>
+    <property>gear/unit/WOW</property>
+    <property>gear/unit[1]/WOW</property>
+    <property>gear/unit[2]/WOW</property>
+    <property>position/distance-from-start-mag-mt</property>
+    <property>edf/left-spool</property>
+    <property>edf/right-spool</property>
+    <property>edf/full-thrust-lbf</property>
+    <property>atmosphere/sigma</property>
+    <property>fcs/elevator-pos-rad</property>
+    <property>battery/used-wh</property>
+  </output>
+</runscript>

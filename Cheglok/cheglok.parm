@@ -1,0 +1,6 @@
+# ArduPlane airspeed envelope for the 5.4 kg Cheglok model.
+AIRSPEED_MIN 20
+AIRSPEED_CRUISE 42
+AIRSPEED_MAX 55
+TKOFF_ALT 15
+TKOFF_DIST 300

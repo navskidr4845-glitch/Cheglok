@@ -1,0 +1,12 @@
+# Dedicated ArduPlane SITL takeoff with both simulated GPS receivers disabled.
+SIM_GPS1_ENABLE 0
+SIM_GPS2_ENABLE 0
+
+# DCM controls the aircraft until GPS is restored and EKF3 is selected.
+AHRS_EKF_TYPE 0
+COMPASS_USE 1
+EK2_ENABLE 0
+EK3_ENABLE 1
+
+# Skip only the GPS lock check (bit 3).
+ARMING_SKIPCHK 8

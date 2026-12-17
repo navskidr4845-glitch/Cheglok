@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<runscript name="cruise">
+  <use aircraft="Cheglok" initialize="cruise" />
+  <run start="0" end="8" dt="0.00416666666667">
+    <property value="0">gear/gear-cmd-norm</property>
+    <property value="0">gear/gear-pos-norm</property>
+    <event name="Command at 0">
+      <condition>simulation/sim-time-sec ge 0</condition>
+      <set name="fcs/throttle-cmd-norm" value="0.792" />
+      <set name="fcs/throttle-cmd-norm[1]" value="0.792" />
+      <set name="fcs/pitch-trim-cmd-norm" value="-0.0122" />
+      <set name="gear/gear-cmd-norm" value="0" />
+    </event>
+  </run>
+  <output name="cruise.csv" type="CSV" rate="60">
+    <property>velocities/vtrue-fps</property>
+    <property>position/h-agl-ft</property>
+    <property>attitude/theta-deg</property>
+    <property>aero/alpha-deg</property>
+    <property>accelerations/Nz</property>
+    <property>velocities/p-rad_sec</property>
+    <property>aero/beta-deg</property>
+    <property>gear/gear-pos-norm</property>
+    <property>gear/unit/WOW</property>
+    <property>gear/unit[1]/WOW</property>
+    <property>gear/unit[2]/WOW</property>
+    <property>position/distance-from-start-mag-mt</property>
+    <property>edf/left-spool</property>
+    <property>edf/right-spool</property>
+    <property>edf/full-thrust-lbf</property>
+    <property>atmosphere/sigma</property>
+    <property>fcs/elevator-pos-rad</property>
+    <property>battery/used-wh</property>
+  </output>
+</runscript>

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<initialize name="runway">
+  <latitude unit="DEG">0</latitude>
+  <longitude unit="DEG">0</longitude>
+  <altitude unit="M">0.227</altitude>
+  <vt unit="FT/SEC">0.0</vt>
+  <gamma unit="DEG">0</gamma>
+  <theta unit="DEG">1.1</theta>
+  <psi unit="DEG">0</psi>
+</initialize>
